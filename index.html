@@ -1,396 +1,623 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
+    <title>Jack Traditional Shop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-<body>
-    <!DOCTYPE html>
-    <html lang="en">
+        body {
+            background-color: black;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
 
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>jack Shop</title>
-        <style>
-            * {
-                margin: 0;
-                padding: 0;
-                box-sizing: border-box;
-            }
+        /* Header Styles */
+        .header {
+            background-color: white;
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
 
-            body {
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
 
-                background-color: black;
-                color: white;
-            }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: red;
+            letter-spacing: 2px;
+        }
 
+        .logo:hover {
+            color: black;
+        }
 
-            
-            .header {
-                background-color: white;
-                padding: 10px 0;
-                position: relative;
-            }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            justify-content: space-between;
+            gap: 30px;
+            border-radius: 10px;
+            padding: 10px 20px;
+            width: 100%;
+        }
 
-            .header-container {
-                max-width: 1200px;
-                margin: 0 auto;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                padding: 0 20px;
-            }
+        .nav-menu li {
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 5px;
+            background-color: red;
+        }
 
-            .logo {
-                font-size: 28px;
-                font-weight: bold;
-                color: red;
-                letter-spacing: 2px;
-            }
+        .nav-menu li:hover {
+            color: black;
+            background-color: #555;
+        }
 
-            .nav-menu {
-                display: flex;
-                list-style: none;
-                justify-content: space-between;
-                gap: 30px;
-                border-radius: 10px;
-                padding: 10px 20px;
-                width: 100%;
+        .nav-menu li.active {
+            background-color: darkred;
+        }
 
-            }
+        .nav-link {
+            display: block;
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+            text-align: center;
+        }
 
-            .nav-menu li {
-                cursor: pointer;
-                padding: 5px 10px;
+        .nav-link:hover {
+            color: black;
+        }
 
-                border-radius: 5px;
-                top: 0px;
-            }
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
 
-            .nav-menu li:hover {
-                color: black;
-                background-color: #555;
-            }
+        .search-btn, .account-btn, .cart-btn {
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
 
-            .header-actions {
-                display: flex;
-                gap: 15px;
-                align-items: center;
-            }
+        .search-btn:hover, .account-btn:hover, .cart-btn:hover {
+            color: black;
+        }
 
-            .search-btn,
-            .account-btn,
-            .cart-btn {
-                background-color: red;
-                color: white;
-                border: none;
-                padding: 8px 15px;
-                cursor: pointer;
-                border-radius: 4px;
+        .cart-count {
+            background: #e74c3c;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 12px;
+            margin-left: 5px;
+        }
 
-            }
+        /* Content Container */
+        .content-section {
+            display: none;
+        }
 
-            .search-btn:hover,
-            .account-btn:hover,
-            .cart-btn:hover {
-                color: black;
-            }
+        .content-section.active {
+            display: block;
+        }
 
-            .logo {
-                color: red;
-            }
+        /* Home/Hero Section Styles */
+        .hero {
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 90vh;
+        }
 
-            .logo:hover {
-                color: black;
-            }
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
 
-            .cart-count {
-                background: #e74c3c;
-                border-radius: 50%;
-                padding: 2px 6px;
-                font-size: 12px;
-                margin-left: 5px;
-            }
+        .hero-subtitle {
+            color: #ccc;
+            font-size: 16px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
 
-            
-            .hero {
-                background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
-                padding: 80px 0;
-                text-align: center;
-                position: relative;
-                overflow: hidden;
-            }
+        .hero-title {
+            font-size: 120px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+        }
 
-            .hero::before {
-                content: '';
-                position: absolute;
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: 0;
+        .hero-title .black {
+            color: white;
+        }
 
-            }
+        .hero-title .friday {
+            color: red;
+            font-style: italic;
+            position: relative;
+        }
 
-            .hero-container {
-                max-width: 1200px;
-                margin: 0 auto;
-                padding: 0 20px;
-                position: relative;
-                z-index: 2;
-            }
+        .sale-badge {
+            background: red;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 30px 0;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
 
-            .hero-subtitle {
-                color: #ccc;
-                font-size: 16px;
-                margin-bottom: 10px;
-                text-transform: uppercase;
-                letter-spacing: 3px;
-            }
+        .discount-text {
+            font-size: 48px;
+            font-weight: bold;
+            color: red;
+            margin: 20px 0;
+        }
 
+        .sale-description {
+            color: #bbb;
+            font-size: 18px;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .shop {
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 50px;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shop:hover {
+            background-color: darkred;
+        }
+
+        .last {
+            gap: 30px;
+            position: relative;
+            top: 50px;
+        }
+
+        /* Product Grid Styles */
+        .saare {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            justify-content: center;
+            padding: 40px 20px;
+            min-height: 80vh;
+        }
+
+        .one {
+            border: 2px solid red;
+            width: 250px;
+            padding: 10px;
+            text-align: center;
+            background-color: #1a1a1a;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .one:hover {
+            transform: translateY(-5px);
+        }
+
+        .one img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .one h4, .one h3 {
+            margin: 10px 0;
+        }
+
+        .one button {
+            width: 100px;
+            height: 40px;
+            background-color: red;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .one button:hover {
+            background-color: darkred;
+        }
+
+        .section-title {
+            text-align: center;
+            color: red;
+            font-size: 2.5rem;
+            margin: 40px 0;
+            padding-top: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
             .hero-title {
-                font-size: 120px;
-                font-weight: 900;
-                margin-bottom: 10px;
-                text-transform: uppercase;
-                letter-spacing: 8px;
-            }
-
-            .hero-title .black {
-                color: white;
-            }
-
-            .hero-title .friday {
-                color: red;
-                font-style: italic;
-                position: relative;
-            }
-
-            .sale-badge {
-                background: red;
-                color: white;
-                padding: 15px 30px;
-                border-radius: 50px;
-                font-size: 24px;
-                font-weight: bold;
-                margin: 30px 0;
-                display: inline-block;
-                text-transform: uppercase;
-                letter-spacing: 2px;
+                font-size: 60px;
+                letter-spacing: 4px;
             }
 
             .discount-text {
-                font-size: 48px;
-                font-weight: bold;
-                color: red;
-                margin: 20px 0;
+                font-size: 32px;
             }
 
-            .sale-description {
-                color: #bbb;
-                font-size: 18px;
-                margin-bottom: 40px;
-                max-width: 600px;
-                margin-left: auto;
-                margin-right: auto;
+            .nav-menu {
+                display: none;
             }
 
-
-
-            .category-btn {
-                background: transparent;
-                color: white;
-                border: 2px solid #444;
-                padding: 15px 30px;
-                cursor: pointer;
-                border-radius: 8px;
-                font-size: 16px;
-                font-weight: 600;
-                text-transform: uppercase;
-                letter-spacing: 1px;
-                transition: all 0.3s ease;
-                position: relative;
-                overflow: hidden;
+            .saare {
+                gap: 20px;
             }
 
-            .category-btn:hover {
-                border-color: red;
-                color: red;
-
+            .one {
+                width: 200px;
             }
+        }
 
-            .category-btn.active {
-                background: red;
-                border-color: red;
-                color: white;
-            }
-
-        
-            .shop {
-                background-color: red;
-                color: white;
-                border: none;
-                padding: 20px 50px;
-                font-size: 20px;
-                font-weight: bold;
-                cursor: pointer;
-                border-radius: 50px;
-
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 40px;
                 letter-spacing: 2px;
-
-
-                position: relative;
-                overflow: hidden;
             }
 
-
-            @media (max-width: 768px) {
-                .hero-title {
-                    font-size: 60px;
-                    letter-spacing: 4px;
-                }
-
-                .discount-text {
-                    font-size: 32px;
-                }
-
-
-                .category-btn {
-                    width: 200px;
-                }
-
-
-
-
-                .nav-menu {
-                    display: none;
-                }
+            .shop {
+                padding: 15px 30px;
+                font-size: 16px;
             }
-
-            @media (max-width: 480px) {
-                .hero-title {
-                    font-size: 40px;
-                    letter-spacing: 2px;
-                }
-
-                .shop {
-                    padding: 15px 30px;
-                    font-size: 16px;
-                }
-            }
-
-            .women {
-                display: block;
-                
-                color: white;
-                
-                text-decoration: none;
-        
-                font-size: 20px;
-                text-align: center;
-            }
-
-            .women:hover {
-
-                color: black;
-            }
-
-            .women:active {
-                background-color: black;
-
-            }
-
-            .men {
-                display: block;
-            
-                color: white;
-        
-                text-decoration: none;
-                
-                font-size: 20px;
-                text-align: center;
-            }
-
-            .men:hover {
-
-                color: black;
-            }
-
-            .men:active {
-                background-color: black;
-
-            }
-
-            .last {
-                gap: 30px;
-                position: relative;
-                top: 50px;
-            }
-            
-        </style>
-    </head>
-
-    <body>
-    
-        <header class="header">
-            <div class="header-container">
-                <div class="logo">JACK TRADITIONAL</div>
-                <nav>
-                    <ul class="nav-menu">
-                        <li style="background-color: red;">
-                            <a href="file:///C:/Users/dines/Documents/HTML/sam.html" target="_blank" class="women">
-                                WOMEN
-                            </a>
-                        </li>
-                        <li style="background-color: red;">
-                            <a href="C:\Users\dines\Documents\HTML\kids.html" target="_blank" class="men">MEN
-
-                            </a>
-                        </li>
-                        <li style="background-color: red;"> <a href="C:\Users\dines\Documents\HTML\kids.html"
-                                target="_blank" class="men">KIDS</li></a>
-                    </ul>
-                </nav>
-                <div class="header-actions">
-                    <button class="search-btn">Search</button>
-                    <button class="account-btn">Profile</button>
-                    <button class="cart-btn">Purchase </button>
-
-                </div>
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">JACK TRADITIONAL</div>
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item active" onclick="showSection('home')">
+                        <span class="nav-link">HOME</span>
+                    </li>
+                    <li class="nav-item" onclick="showSection('women')">
+                        <span class="nav-link">WOMEN</span>
+                    </li>
+                    <li class="nav-item" onclick="showSection('men')">
+                        <span class="nav-link">MEN</span>
+                    </li>
+                    <li class="nav-item" onclick="showSection('kids')">
+                        <span class="nav-link">KIDS</span>
+                    </li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="search-btn">Search</button>
+                <button class="account-btn">Profile</button>
+                <button class="cart-btn">Purchase</button>
             </div>
-        </header>
+        </div>
+    </header>
+
+    <!-- HOME SECTION -->
+    <section id="home" class="content-section active">
         <main class="hero">
             <div class="hero-container">
                 <p class="hero-subtitle">The Biggest Sale of the Year</p>
-
                 <h1 class="hero-title">
                     <span class="black">BLACK</span><br>
                     <span class="friday">Friday</span>
                 </h1>
-
                 <div class="sale-badge">LIVE EVENT</div>
-
                 <div class="discount-text">UP TO 50% OFF</div>
-
                 <p class="sale-description">
                     Don't miss out on incredible deals across all categories.
                     Limited time offers on your favorite brands and products.
                 </p>
-
-                <button class="shop">SHOP NOW</button>
+                <button class="shop" onclick="showSection('women')">SHOP NOW</button>
                 <footer class="last">
                     <h1 style="color: red;">CONTACT</h1>
-                    <H3 style="color: red;">RDHANUSH@GMAIL.COM</H3>
-                    <H3 style="color: red;">9361217266</H3>
+                    <h3 style="color: red;">RDHANUSH@GMAIL.COM</h3>
+                    <h3 style="color: red;">9361217266</h3>
                 </footer>
             </div>
         </main>
-    </body>
+    </section>
 
-    </html>
+    <!-- WOMEN SECTION -->
+    <section id="women" class="content-section">
+        <h1 class="section-title">WOMEN SAREES</h1>
+        <div class="saare">
+            <div class="one">
+                <img src="sa1.jpg" alt="saree">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 1000</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="sa2.jpg" alt="saree">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 1000</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="sa3.jpg" alt="saree">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 1000</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="sa4.jpg" alt="saree">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 1000</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="sa5.jpg" alt="saree">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 1000</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="sa6.jpg" alt="saree">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 1000</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="sa7.jpg" alt="saree">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 1000</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="sa8.jpg" alt="saree">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 1000</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="sa9.jpg" alt="saree">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 1000</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="sa10.jpg" alt="saree">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 1000</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="sa11.jpg" alt="saree">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 1000</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="sa12.jpg" alt="saree">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 1000</h3>
+                <button type="button">Buy</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEN SECTION -->
+    <section id="men" class="content-section">
+        <h1 class="section-title">MEN TRADITIONAL</h1>
+        <div class="saare">
+            <div class="one">
+                <img src="m12.jpg" alt="MEN TRADITIONAL">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 1000</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="m11.jpg" alt="MEN TRADITIONAL">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 1500</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="m8.jpg" alt="MEN TRADITIONAL">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 1500</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="m9.jpg" alt="MEN TRADITIONAL">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 1500</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="m10.jpg" alt="MEN TRADITIONAL">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 1500</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="m7.jpg" alt="MEN TRADITIONAL">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 1500</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="m6.jpg" alt="MEN TRADITIONAL">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 1500</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="m5.jpg" alt="MEN TRADITIONAL">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 1500</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="m4.jpg" alt="MEN TRADITIONAL">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 1500</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="m3.jpg" alt="MEN TRADITIONAL">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 1500</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="m2.jpg" alt="MEN TRADITIONAL">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 1500</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="m1.jpg" alt="MEN TRADITIONAL">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 1500</h3>
+                <button type="button">Buy</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- KIDS SECTION -->
+    <section id="kids" class="content-section">
+        <h1 class="section-title">KIDS TRADITIONAL</h1>
+        <div class="saare">
+            <div class="one">
+                <img src="b1.jpg" alt="kid TRADITIONAL">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 1000</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="g1.jpg" alt="kid TRADITIONAL">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 900</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="b2.jpg" alt="kid TRADITIONAL">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 900</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="g2.jpg" alt="kid TRADITIONAL">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 900</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="b3.jpg" alt="kid TRADITIONAL">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 900</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="g3.jpg" alt="kid TRADITIONAL">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 900</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="b4.jpg" alt="kid TRADITIONAL">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 900</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="g4.jpg" alt="kid TRADITIONAL">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 900</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="b5.jpg" alt="kid TRADITIONAL">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 900</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="g5.jpg" alt="kid TRADITIONAL">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 900</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="b6.jpg" alt="kid TRADITIONAL">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 900</h3>
+                <button type="button">Buy</button>
+            </div>
+            <div class="one">
+                <img src="g6.jpg" alt="kid TRADITIONAL">
+                <h4>RS: 2000</h4>
+                <h3>Offer: 900</h3>
+                <button type="button">Buy</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update navigation active state
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            
+            // Add active class to clicked nav item
+            event.target.closest('.nav-item').classList.add('active');
+        }
+    </script>
 </body>
-
 </html>
